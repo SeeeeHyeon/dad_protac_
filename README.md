@@ -3,6 +3,21 @@
 ZINC에서 두 fragment를 고정하고 linker의 좌표, 원자 타입, 결합을 생성한다.
 PROTAC-DB 실험에서는 사전학습 모델을 고정하고 Classifier W와 보정 모델 ψ를 학습한다.
 
+## 데이터와 체크포인트
+
+[Google Drive에서 다운로드](https://drive.google.com/drive/folders/19n2XV6iAu7dliUfehGobU1E0IbZWK9vr?usp=sharing)
+
+샘플링만 실행할 때는 해당 ZIP 하나를 프로젝트 루트에 풀면 된다. 각 ZIP에 입력 데이터와 가중치가 들어 있다.
+
+| 목적 | Drive 파일 |
+|---|---|
+| ZINC 생성 및 평가 | `sampling/zinc_sampling.zip` |
+| PROTAC 생성 및 평가 | `sampling/protac_sampling.zip` |
+| 전처리된 데이터로 학습 | `zinc/zinc_processed.zip`, `protacdb/protacdb_processed.zip` |
+| 원본부터 전처리 | `zinc/zinc_raw.zip`, `protacdb/protacdb_source.zip` |
+| ZINC EGNN, Classifier W, 보정 모델 ψ 가중치 | `checkpoints/best_models.zip` |
+| 실험 지표와 그림 | `results/results.zip` |
+
 ## 실험 결과
 
 | 실험 | 조건 | 결과 |
@@ -37,26 +52,40 @@ PyG 확장을 설치한 뒤 `pip install -r requirements.txt`를 실행한다.
 인코더와 전처리 코드를 가져온다. 두 저장소를 같은 상위 폴더에 두거나
 `LINKERNET_ROOT`에 LinkerNet 경로를 지정한다.
 
-## 실행
+## 샘플링과 평가
 
-[데이터 준비](data/README.md) 후 프로젝트 루트에서 실행한다.
-원본 데이터와 체크포인트는 저장소에 포함하지 않는다.
+해당 샘플링 ZIP을 푼 뒤 프로젝트 루트에서 아래 명령 중 한 묶음을 실행한다.
+
+```bash
+# ZINC
+python prepare_zinc_sampling.py
+python scripts/sample.py
+python scripts/evaluate.py
+
+# PROTAC
+python scripts/sample_protac.py
+python scripts/evaluate_protac.py
+```
+
+## 학습
+
+전처리된 ZIP 두 개를 프로젝트 루트에 풀었다면 ZINC는 `--cache-only`부터,
+PROTAC은 `train_classifier.py`부터 실행한다. 처음부터 학습할 때는 기존 가중치가 필요 없다.
+
+원본부터 시작할 때는 [데이터 준비](data/README.md)를 참고한다.
+`protacdb_source.zip`은 저장소의 상위 폴더에, `zinc_raw.zip`은 프로젝트 루트에 푼다.
 
 ```bash
 # ZINC
 python scripts/prepare_zinc.py
 python scripts/pretrain.py --cache-only
 python -m torch.distributed.run --standalone --nproc_per_node=2 scripts/pretrain.py
-python scripts/sample.py
-python scripts/evaluate.py
 
 # PROTAC-DB
 python scripts/prepare_protacdb.py
 python scripts/generate_conformers.py
 python scripts/train_classifier.py
 python scripts/train_psi.py --config configs/psi_log.yaml
-python scripts/sample_protac.py
-python scripts/evaluate_protac.py
 ```
 
 GPU 한 장에서는 `python scripts/pretrain.py`를 사용한다. ZINC 학습과 샘플링을
