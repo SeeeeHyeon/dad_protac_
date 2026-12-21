@@ -1,0 +1,8 @@
+index: data/processed/index_full.pkl
+checkpoint: runs/zinc_pretrain_001/checkpoints/best.pt
+out: runs/zinc_sampling_001
+seed: 2023
+cases: 400
+samples: 250
+batch: 250
+start_t: 499

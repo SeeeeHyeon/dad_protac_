@@ -1,0 +1,16 @@
+# Install torch and PyG wheels matching the CUDA environment.
+torch==1.13.1
+torch-geometric
+torch-scatter
+numpy<2
+rdkit
+openbabel-wheel
+tqdm
+PyYAML==6.0.2
+tensorboardX==2.6.2.2
+protobuf==4.25.3
+ipykernel
+pandas
+matplotlib
+scikit-learn
+scipy

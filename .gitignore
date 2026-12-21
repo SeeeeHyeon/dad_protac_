@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.deps/
+.venv/
+.env
+*.log
+*.tmp
+*.partial
+*.pt
+*.pth
+*.pkl
+*.sqlite*
+/runs/
+/data/**
+!/data/**/
+!/data/**/README.md

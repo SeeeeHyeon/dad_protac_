@@ -1,0 +1,10 @@
+classifier: runs/classifier_w_001/checkpoints/best.pt
+out: runs/psi_001
+seed: 2023
+batch: 256
+workers: 4
+hidden: 512
+lr: 0.0003
+steps: 60000
+log: 100
+val: 1000

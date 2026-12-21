@@ -1,0 +1,12 @@
+index: data/processed/index_full.pkl
+protac: data/protacdb
+out: runs/classifier_w_001
+seed: 2023
+hidden: 512
+per_domain: 128
+workers: 4
+steps: 60000
+lr: 0.0003
+log: 100
+val: 1000
+save: 1000

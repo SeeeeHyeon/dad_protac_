@@ -1,0 +1,7 @@
+input_dir: data/protacdb
+output_dir: data/protacdb/conformers
+num_confs: 20
+max_iters: 1000
+random_seed: 1
+num_workers: 8
+threads_per_worker: 8

@@ -1,0 +1,16 @@
+pretrained: runs/zinc_pretrain_001/checkpoints/best.pt
+correction: runs/psi_log_001/checkpoints/best.pt
+out: runs/protac_sampling_001
+split: val
+cases: 40
+samples_per_case: 50
+batch_size: 50
+seed: 2023
+start_t: 499
+optimized: true
+experiments:
+  # XYZ, atom, bond
+  A_baseline: [0.0, 0.0, 0.0]
+  B_weak: [0.01, 0.01, 0.01]
+  C_moderate: [0.05, 0.05, 0.05]
+  D_selective: [0.1, 0.0, 0.01]
